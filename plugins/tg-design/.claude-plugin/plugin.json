@@ -1,0 +1,9 @@
+{
+  "name": "tg-design",
+  "version": "2.0.0",
+  "description": "Единый дизайн и поведение Telegram-ботов на aiogram 3: правила, два стиля (классический и современный с ┏┣┗ и кастом-эмодзи), набор tgui, образцы экранов, демо-бот, тесты и установщик.",
+  "author": {
+    "name": "bacubelo24"
+  },
+  "keywords": ["telegram", "bot", "aiogram", "design", "ui"]
+}

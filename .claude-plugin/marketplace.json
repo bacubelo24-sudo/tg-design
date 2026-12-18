@@ -4,14 +4,14 @@
     "name": "bacubelo24"
   },
   "metadata": {
-    "description": "Оформление и поведение Telegram-ботов BAZA: утверждённые правила экранов, кнопок и разделов.",
-    "version": "1.0.0"
+    "description": "Дизайн и поведение Telegram-ботов: правила экранов, кнопок, списков и ввода, два стиля, готовый набор для aiogram 3.",
+    "version": "2.0.0"
   },
   "plugins": [
     {
-      "name": "baza-tg-design",
-      "source": "./plugins/baza-tg-design",
-      "description": "Утверждённое владельцем оформление Telegram-ботов BAZA (админ-бот, бот операторов, личные боты, поддержка)."
+      "name": "tg-design",
+      "source": "./plugins/tg-design",
+      "description": "Правила, два стиля, набор tgui, образцы, демо-бот, тесты и установщик для ботов на aiogram 3."
     }
   ]
 }
