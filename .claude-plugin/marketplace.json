@@ -1,0 +1,17 @@
+{
+  "name": "tg-design",
+  "owner": {
+    "name": "bacubelo24"
+  },
+  "metadata": {
+    "description": "Оформление и поведение Telegram-ботов BAZA: утверждённые правила экранов, кнопок и разделов.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "baza-tg-design",
+      "source": "./plugins/baza-tg-design",
+      "description": "Утверждённое владельцем оформление Telegram-ботов BAZA (админ-бот, бот операторов, личные боты, поддержка)."
+    }
+  ]
+}

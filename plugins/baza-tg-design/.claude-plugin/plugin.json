@@ -1,0 +1,9 @@
+{
+  "name": "baza-tg-design",
+  "version": "1.0.0",
+  "description": "Утверждённое владельцем оформление Telegram-ботов BAZA: стиль сообщений, 27 принципов поведения, характер бота, порядок кнопок, как собирать раздел и искать тормоза.",
+  "author": {
+    "name": "bacubelo24"
+  },
+  "keywords": ["telegram", "bot", "aiogram", "design", "baza"]
+}
