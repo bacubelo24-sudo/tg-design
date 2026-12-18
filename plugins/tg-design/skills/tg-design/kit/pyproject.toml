@@ -1,0 +1,8 @@
+# Only for checking the kit itself: python -m pytest -q tests ; ruff check .
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 130
