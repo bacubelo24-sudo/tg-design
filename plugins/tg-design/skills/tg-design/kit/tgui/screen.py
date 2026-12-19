@@ -177,7 +177,9 @@ class Renderer:
         return f'<tg-emoji emoji-id="{custom}">{emoji}</tg-emoji>' if custom else emoji
 
     def value(self, value: object) -> str:
-        return f"<code>{escape(self.empty if value is None or value == '' else str(value))}</code>"
+        """A value is mono; the separator • between its parts is not: <code>a</code> • <code>b</code>."""
+        text = self.empty if value is None or value == "" else str(value)
+        return SEP.join(f"<code>{escape(part)}</code>" for part in text.split(SEP))
 
     def _subject(self, s: Subject) -> str:
         return f"{self.value(s.name)} ({self.value(s.id)}) {ARROW} {self.value(s.tail)}"

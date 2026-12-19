@@ -5,7 +5,7 @@
 
 ## 1. Сообщение «нет доступа»
 
-A message, not a section: important sign, one value, the explanation as a quote.
+Сообщение, а не раздел: знак ❕, одно значение, пояснение цитатой.
 
 **classic**
 
@@ -28,6 +28,8 @@ A message, not a section: important sign, one value, the explanation as a quote.
 ```
 
 ## 2. Главное меню
+
+Корень: итог цифрами, разделы кнопками. Без «Назад».
 
 **classic**
 
@@ -63,7 +65,7 @@ A message, not a section: important sign, one value, the explanation as a quote.
 
 ## 3. Обзор со списком, фильтром и страницами
 
-Overview of a list: main action → view (details, filter) → list → pages → back.
+Обзор списка: главное действие → вид (Подробнее, фильтр) → список → страницы → Назад.
 
 **classic**
 
@@ -123,6 +125,8 @@ Overview of a list: main action → view (details, filter) → list → pages �
 
 ## 4. Выбор страницы
 
+Нажатие на «2 / 3»: все страницы кнопками, текущая с ✅.
+
 **classic**
 
 ```html
@@ -151,7 +155,7 @@ Overview of a list: main action → view (details, filter) → list → pages �
 
 ## 5. Карточка объекта
 
-An object card: go to it → show → change → dangerous → back.
+Карточка объекта: перейти → показать → изменить → опасное → Назад.
 
 **classic**
 
@@ -201,7 +205,7 @@ An object card: go to it → show → change → dangerous → back.
 
 ## 6. Ввод текста с отменой
 
-A step that waits for typed data: the current value is visible, ✖️ Отмена drops the action.
+Ожидание ввода: текущее значение видно, «✖️ Отмена» отменяет действие целиком.
 
 **classic**
 
@@ -232,6 +236,8 @@ A step that waits for typed data: the current value is visible, ✖️ Отме�
 ```
 
 ## 7. Загрузка файла с отменой
+
+Ожидание файла: ограничение видно заранее, «✖️ Отмена» на месте. Файл больше лимита — подсказка, шаг остаётся.
 
 **classic**
 
@@ -265,7 +271,7 @@ A step that waits for typed data: the current value is visible, ✖️ Отме�
 
 ## 8. Выбор нескольких
 
-A choice: list → all / none → pages → search → continue, back.
+Выбор: список → всех/никого → страницы → поиск → Продолжить, Назад.
 
 **classic**
 
@@ -325,7 +331,7 @@ A choice: list → all / none → pages → search → continue, back.
 
 ## 9. Подтверждение опасного действия
 
-A dangerous action asks once more. The safe answer is the second button.
+Опасное действие переспрашивает. Безопасный ответ — «✖️ Отмена».
 
 **classic**
 
@@ -359,7 +365,7 @@ A dangerous action asks once more. The safe answer is the second button.
 
 ## 10. Уведомление администратору
 
-A notification to administrators: ❕ title, the subject, a quote with what the system already did.
+Уведомление администратору: ❕ заголовок, объект, цитатой — что система уже сделала, «✖️ Скрыть».
 
 **classic**
 
@@ -387,7 +393,7 @@ A notification to administrators: ❕ title, the subject, a quote with what the 
 
 ## 11. Канал связи
 
-A communication channel (a bot, a group): state line, toggle, check, reinstall.
+Канал связи (бот, группа): строка состояния `статус значение • название • счётчик`, тумблер, ♻️ Проверить, 🔄 Переустановить.
 
 **classic**
 
@@ -435,8 +441,7 @@ A communication channel (a bot, a group): state line, toggle, check, reinstall.
 
 ## 12. Секрет: показать → скопировать
 
-A secret is never in the text: «👁 Показать» turns into «📋 Скопировать», Telegram copies it itself.
-    Leaving the screen turns the button back.
+Секрет не в тексте: «👁 Показать» превращается в «📋 Скопировать», копирует сам Telegram. При уходе с экрана кнопка снова обычная.
 
 **classic**
 
