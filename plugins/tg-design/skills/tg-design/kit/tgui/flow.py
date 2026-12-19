@@ -12,6 +12,8 @@ always wins over a half-done action; your routers next; fallback_router(...) LAS
 
 from collections.abc import Awaitable, Callable
 
+from dataclasses import replace
+
 from aiogram import F, Router
 from aiogram.exceptions import TelegramBadRequest
 from aiogram.filters import Command
@@ -66,10 +68,14 @@ class OneScreen:
             pass
 
 
-async def ask(state: FSMContext, waiting, started_from: str, **draft) -> None:
-    """Enter a step that waits for typed data or a file. `started_from` is where «Отмена» returns."""
+WRONG = "❌ Неверный ввод"
+
+
+async def ask(state: FSMContext, waiting, started_from: str, asking: str | None = None, **draft) -> None:
+    """Enter a step that waits for typed data or a file. `started_from` is where «Отмена» returns; `asking` — the
+    name of this step's screen (for `named`): input of the wrong kind shows it again with «❌ Неверный ввод»."""
     await state.set_state(waiting)
-    await state.update_data(started_from=started_from, **draft)
+    await state.update_data(started_from=started_from, asking=asking, **draft)
 
 
 def reset_router(screen: OneScreen, menu: Build, named: Named) -> Router:
@@ -103,19 +109,26 @@ def reset_router(screen: OneScreen, menu: Build, named: Named) -> Router:
     return r
 
 
-def fallback_router(screen: OneScreen, menu: Build) -> Router:
-    """Include LAST. Anything nobody expected (text, file, contact, sticker) → the main menu.
-
-    Nothing is processed or downloaded, the chain of actions stops, the person's message is removed.
-    A hint like «Файл больше 20 МБ» is for a handler that DID expect that kind of input.
+def fallback_router(screen: OneScreen, menu: Build, named: Named | None = None) -> Router:
+    """Include LAST. Anything nobody expected (text, file, contact, sticker):
+    - on a step that waits for input (`ask(..., asking=…)` and `named` given) — the same step again, «❌ Неверный
+      ввод» before its hint; the step stays, nothing is processed or downloaded;
+    - anywhere else — the main menu, the chain of actions stops.
+    The person's message is removed. A hint like «Файл больше 20 МБ» is for a handler that DID expect that kind.
     """
     r = Router(name="tgui-fallback")
 
     @r.message()
     async def unexpected(message: Message, state: FSMContext) -> None:
+        chat = message.chat.id
+        await screen.tidy(chat, message.message_id)
+        asking = (await state.get_data()).get("asking") if await state.get_state() else None
+        if asking and named:
+            step = await named(asking, chat, state)
+            await screen.show(chat, replace(step, note=f"{WRONG}. {step.note}" if step.note else WRONG))
+            return
         await state.clear()
-        await screen.tidy(message.chat.id, message.message_id)
-        await screen.show(message.chat.id, await menu(message.chat.id, state))
+        await screen.show(chat, await menu(chat, state))
 
     @r.callback_query()
     async def stale(call: CallbackQuery, state: FSMContext) -> None:

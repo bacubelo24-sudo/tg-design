@@ -166,11 +166,11 @@ def world():
     dp = Dispatcher()
     dp.include_router(reset_router(demo.screen, demo.menu, demo.named))
     dp.include_router(demo.router())
-    dp.include_router(fallback_router(demo.screen, demo.menu))
+    dp.include_router(fallback_router(demo.screen, demo.menu, demo.named))
     n = iter(range(1, 10_000))
 
-    async def say(text):
-        msg = Message(message_id=next(n), date=datetime.now(), chat=CHAT, from_user=ME, text=text)
+    async def say(text, **kind):  # kind: a sticker, a photo … instead of a text
+        msg = Message(message_id=next(n), date=datetime.now(), chat=CHAT, from_user=ME, text=text, **kind)
         await dp.feed_update(bot, Update(update_id=next(n), message=msg))
 
     async def press(data):
@@ -245,3 +245,17 @@ def test_search_only_with_more_than_a_page():
     assert search("list", "", 10) == []
     assert [b.icon for b in search("list", "", 11)[0]] == ["🔎"]
     assert [b.icon for b in search("list", "ab", 1)[0]] == ["🔎", "✖️"]  # a search on: to change or clear it
+
+
+async def test_wrong_kind_of_input_on_a_step_says_so_and_the_step_stays(world):
+    from aiogram.types import Sticker
+
+    tg, demo, say, press = world
+    await say("/start")
+    await press("name:ask")
+    sticker = Sticker(file_id="s", file_unique_id="s", type="regular", width=1, height=1, is_animated=False,
+                      is_video=False)
+    await say(None, sticker=sticker)  # a sticker where a text is awaited
+    assert "❌ Неверный ввод" in tg.last_text() and "Название" in tg.last_text()
+    await say("Новое имя")  # the step is still on
+    assert demo.names.get(77) == "Новое имя"

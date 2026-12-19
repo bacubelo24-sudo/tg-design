@@ -89,6 +89,8 @@ class Demo:
                       "Отправьте новое название одним сообщением, до 64 символов", [cancel("name")])
 
     async def named(self, name: str, chat: int, state: FSMContext) -> Screen:
+        if name == "name":
+            return self.ask_name(chat)
         return self.users(chat) if name == "users" else await self.menu(chat, state)
 
     # ---- handlers ----
@@ -146,7 +148,7 @@ class Demo:
 
         @r.callback_query(F.data == "name:ask")
         async def want_name(call: CallbackQuery, state: FSMContext) -> None:
-            await ask(state, Typing.name, started_from="menu")
+            await ask(state, Typing.name, started_from="menu", asking="name")
             await call.answer()
             await self.screen.show(call.message.chat.id, self.ask_name(call.message.chat.id))
 
@@ -171,7 +173,7 @@ async def main() -> None:
     dp = Dispatcher()
     dp.include_router(reset_router(demo.screen, demo.menu, demo.named))  # first
     dp.include_router(demo.router())
-    dp.include_router(fallback_router(demo.screen, demo.menu))  # last
+    dp.include_router(fallback_router(demo.screen, demo.menu, demo.named))  # last
     await dp.start_polling(bot, allowed_updates=["message", "callback_query"])
 
 
