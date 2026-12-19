@@ -20,6 +20,7 @@ from .screen import (
     pager,
     paginate,
     proceed,
+    search,
     state,
 )
 from .symbols import numbered, seq, tag, values
@@ -27,5 +28,5 @@ from .symbols import numbered, seq, tag, values
 __all__ = [
     "PAGE", "Block", "Button", "OneScreen", "Renderer", "Row", "Screen", "State", "Style", "Subject",
     "ask", "back", "cancel", "chosen", "cycle", "fallback_router", "numbered", "page_choice", "pager",
-    "paginate", "proceed", "reset_router", "seq", "state", "symbols", "tag", "values",
+    "paginate", "proceed", "reset_router", "search", "seq", "state", "symbols", "tag", "values",
 ]

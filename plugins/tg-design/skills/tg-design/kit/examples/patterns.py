@@ -27,6 +27,7 @@ from tgui import (
     pager,
     paginate,
     proceed,
+    search,
     state,
     values,
 )
@@ -107,7 +108,7 @@ def choice() -> Screen:
                       *rows,
                       [Button("Выбрать всех", "pick:all", "✅")],
                       *pager("pick", page, pages),
-                      [Button("Поиск", "pick:search", "🔎")],
+                      *search("pick", "", len(PEOPLE)),  # 23 people: more than a page — 🔎 is there
                       proceed("pick"),
                       back("pick"),
                   ])

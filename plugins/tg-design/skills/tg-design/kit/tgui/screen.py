@@ -106,6 +106,14 @@ def paginate(items: list, number: int) -> tuple[list, int, int]:
     return items[number * PAGE :][:PAGE], number, pages
 
 
+def search(step: str, query: str, count: int, label: str = "Поиск", reset: str = "Сбросить поиск") -> list[list[Button]]:
+    """🔎 Поиск — only where there is something to look for: more than a page (PAGE) of records, or a search already
+    on (then ✖️ Сбросить поиск next to it). Ten or fewer are all in sight: no row at all."""
+    if not query and count <= PAGE:
+        return []
+    return [[Button(label, f"{step}:search", "🔎"), *([Button(reset, f"{step}:unsearch", "✖️")] if query else [])]]
+
+
 def pager(step: str, number: int, pages: int, choose: bool = True) -> list[list[Button]]:
     """⬅️ 1 / 10 ➡️, or nothing when everything fits on one page.
 

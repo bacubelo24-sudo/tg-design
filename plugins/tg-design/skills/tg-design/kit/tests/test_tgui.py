@@ -31,6 +31,7 @@ from tgui import (
     pager,
     paginate,
     reset_router,
+    search,
     state,
     values,
 )
@@ -238,3 +239,9 @@ async def test_filter_goes_round_and_reopens_on_the_first_page(world):
     assert demo.view[77] == {"page": 0, "filter": 1}
     await press("users:filter")
     assert demo.view[77]["filter"] == 0
+
+
+def test_search_only_with_more_than_a_page():
+    assert search("list", "", 10) == []
+    assert [b.icon for b in search("list", "", 11)[0]] == ["🔎"]
+    assert [b.icon for b in search("list", "ab", 1)[0]] == ["🔎", "✖️"]  # a search on: to change or clear it
