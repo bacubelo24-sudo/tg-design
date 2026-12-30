@@ -8,6 +8,7 @@ and the Renderer draws it in the chosen style.
            (icons.json: standard emoji → custom emoji id of your pack; unknown ones stay standard)
 """
 
+import re
 import json
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -32,6 +33,10 @@ TEXTS = {
 class Style(StrEnum):
     CLASSIC = "classic"
     MODERN = "modern"
+
+
+TURN_ON = re.compile(r"(?:Включить|Активировать|Turn on|Enable|Activate)\b")  # blue in the modern style
+DOTS = re.compile("[🟢⚪]\ufe0f?")  # on/off marks: on a modern button the colour says it
 
 
 @dataclass(frozen=True)
@@ -239,18 +244,26 @@ class Renderer:
         return "\n\n".join(parts)
 
     def _tone(self, b: Button) -> str | None:
-        """Modern only: add, save, switched on — green; delete, block — red; the rest — no colour. `color` wins."""
+        """Modern only: an action (add, save, turn on) — blue; active or chosen — green; delete, block — red; the rest — no
+        colour. `color` wins."""
         if b.color:
             return None if b.color == "none" else b.color
         if self.style is not Style.MODERN:
             return None
         sign = (b.icon or b.text.partition(" ")[0]).replace("\ufe0f", "")
-        return "success" if sign in ("➕", "💾", "✔", "🟢", "🔔") else "danger" if sign in ("🗑", "🚫") else None
+        if sign in ("➕", "💾", "✔") or TURN_ON.match(b.text):  # the label first: «🟢 Включить» is an action, «🟢 Name» a state
+            return "primary"
+        return "success" if sign in ("🟢", "🔔") or b.text.startswith("✅ ") else "danger" if sign in ("🗑", "🚫") else None
 
     def _button(self, b: Button) -> InlineKeyboardButton:
         # an arrow without a label keeps its emoji: Telegram does not accept an empty label
-        custom = self._custom(b.icon) if b.text else None
-        label = b.text if custom else f"{b.icon} {b.text}".strip()
+        icon, text = b.icon, b.text
+        if self.style is Style.MODERN and text:
+            first, _, rest = text.partition(" ")
+            icon = DOTS.sub("", icon)
+            text = f"{DOTS.sub('', first)} {rest}".strip() or text
+        custom = self._custom(icon) if text else None
+        label = text if custom else f"{icon} {text}".strip()
         does = {"url": b.url} if b.url else {"copy_text": CopyTextButton(text=b.copy)} if b.copy else {}
         does = does or {"callback_data": b.data}
         extra = {"style": tone} if (tone := self._tone(b)) else {}

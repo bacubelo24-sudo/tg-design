@@ -262,7 +262,7 @@ async def test_wrong_kind_of_input_on_a_step_says_so_and_the_step_stays(world):
 
 
 def test_modern_buttons_are_coloured_by_their_sign():
-    cases = [("➕", "", "success"), ("🟢", "", "success"), ("🗑", "", "danger"), ("⚪️", "", None), ("🗑", "none", None), ("✅", "danger", "danger")]
+    cases = [("➕", "", "primary"), ("🟢", "", "success"), ("🗑", "", "danger"), ("⚪️", "", None), ("🗑", "none", None), ("✅", "danger", "danger")]
     screen = Screen("⚙️", "T", buttons=[[Button("x", "x:y", icon, color=color or None)] for icon, color, _ in cases])
     rows = Renderer(Style.MODERN).keyboard(screen).inline_keyboard
     assert [row[0].style for row in rows] == [want for *_, want in cases]
