@@ -79,7 +79,7 @@ class Button:
     text: str
     data: str = ""  # callback data; or one of url and copy
     icon: str = ""
-    color: str | None = None  # primary | success | danger — one per screen at most
+    color: str | None = None  # primary | success | danger | none; empty in the modern style: by the sign (Renderer._tone)
     url: str = ""
     copy: str = ""  # a press puts this text into the clipboard; the bot does not hear about it
 
@@ -238,13 +238,22 @@ class Renderer:
             parts.append(self.quote(screen.note))
         return "\n\n".join(parts)
 
+    def _tone(self, b: Button) -> str | None:
+        """Modern only: add, save, switched on — green; delete, block — red; the rest — no colour. `color` wins."""
+        if b.color:
+            return None if b.color == "none" else b.color
+        if self.style is not Style.MODERN:
+            return None
+        sign = (b.icon or b.text.partition(" ")[0]).replace("\ufe0f", "")
+        return "success" if sign in ("➕", "💾", "✔", "🟢", "🔔") else "danger" if sign in ("🗑", "🚫") else None
+
     def _button(self, b: Button) -> InlineKeyboardButton:
         # an arrow without a label keeps its emoji: Telegram does not accept an empty label
         custom = self._custom(b.icon) if b.text else None
         label = b.text if custom else f"{b.icon} {b.text}".strip()
         does = {"url": b.url} if b.url else {"copy_text": CopyTextButton(text=b.copy)} if b.copy else {}
         does = does or {"callback_data": b.data}
-        extra = {"style": b.color} if b.color else {}
+        extra = {"style": tone} if (tone := self._tone(b)) else {}
         if custom:
             extra["icon_custom_emoji_id"] = custom
         return InlineKeyboardButton(text=label, **extra, **does)
